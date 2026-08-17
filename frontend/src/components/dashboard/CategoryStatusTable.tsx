@@ -1,0 +1,114 @@
+import { Fragment, useState } from 'react';
+import {
+  flexRender,
+  getCoreRowModel,
+  useReactTable,
+  type ColumnDef,
+} from '@tanstack/react-table';
+import { Card, Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, Title } from '@tremor/react';
+import type { CategoryStatus } from '../../types/domain';
+import { StatusBadge } from '../common/StatusBadge';
+import { InfoTooltip } from '../common/InfoTooltip';
+
+interface CategoryStatusTableProps {
+  categories: CategoryStatus[];
+}
+
+const columns: ColumnDef<CategoryStatus>[] = [
+  {
+    accessorKey: 'label',
+    header: 'Category',
+    cell: ({ row }) => (
+      <span className="inline-flex items-center font-medium text-gray-800">
+        {row.original.label}
+        <InfoTooltip text={row.original.whatIsThis} />
+      </span>
+    ),
+  },
+  {
+    accessorKey: 'status',
+    header: 'Status',
+    cell: ({ row }) => <StatusBadge status={row.original.status} />,
+  },
+  {
+    accessorKey: 'summary',
+    header: 'Summary',
+    cell: ({ row }) => <span className="text-gray-600">{row.original.summary}</span>,
+  },
+  {
+    accessorKey: 'weight',
+    header: 'Score Weight',
+    cell: ({ row }) => <span className="text-gray-400">{row.original.weight} pts</span>,
+  },
+];
+
+export function CategoryStatusTable({ categories }: CategoryStatusTableProps) {
+  const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
+
+  const table = useReactTable({
+    data: categories,
+    columns,
+    getCoreRowModel: getCoreRowModel(),
+    getRowId: (row) => row.id,
+  });
+
+  function toggle(id: string) {
+    setExpandedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
+
+  return (
+    <Card>
+      <Title>Category Status</Title>
+      <Table className="mt-4">
+        <TableHead>
+          <TableRow>
+            {table.getHeaderGroups()[0].headers.map((header) => (
+              <TableHeaderCell key={header.id}>
+                {flexRender(header.column.columnDef.header, header.getContext())}
+              </TableHeaderCell>
+            ))}
+            <TableHeaderCell className="w-10" />
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {table.getRowModel().rows.map((row) => {
+            const isExpanded = expandedIds.has(row.original.id);
+            return (
+              <Fragment key={row.id}>
+                <TableRow
+                  className="cursor-pointer hover:bg-gray-50"
+                  onClick={() => toggle(row.original.id)}
+                >
+                  {row.getVisibleCells().map((cell) => (
+                    <TableCell key={cell.id}>
+                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    </TableCell>
+                  ))}
+                  <TableCell className="text-gray-400">{isExpanded ? '\u2212' : '+'}</TableCell>
+                </TableRow>
+                {isExpanded && (
+                  <TableRow key={`${row.id}-detail`}>
+                    <TableCell colSpan={5} className="bg-gray-50">
+                      <ul className="list-inside list-disc space-y-1 text-xs text-gray-500">
+                        {row.original.technicalDetail.map((line, i) => (
+                          <li key={i} className="font-mono">
+                            {line}
+                          </li>
+                        ))}
+                      </ul>
+                    </TableCell>
+                  </TableRow>
+                )}
+              </Fragment>
+            );
+          })}
+        </TableBody>
+      </Table>
+    </Card>
+  );
+}

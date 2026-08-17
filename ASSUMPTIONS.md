@@ -1,0 +1,100 @@
+# Assumptions & Interpretations
+
+This first-draft frontend was built from `Initial_Prompt.md` and
+`Email_Health_Module_Design_Draft.md`. Both documents are explicit that frontend
+design is an open item, so several implementation decisions below are
+interpretations rather than direct requirements. Flagging them here per the
+prompt's request, rather than silently guessing.
+
+## Project layout
+
+- The app lives in `frontend/` rather than the repo root, to keep the design
+  docs and the runnable prototype cleanly separated.
+
+## Scoring
+
+- The design doc's Section 4.2 weight table is used purely as **display
+  context** ("this category is worth 20 of 100 points") — the frontend does
+  **not** recompute the overall 0-100 score from the category statuses. The
+  `score` field on a domain is treated as an opaque value the (mock) API
+  hands down, since real weighted aggregation is backend logic that doesn't
+  exist yet.
+
+## Tech stack version choices
+
+- **Tremor v3** (`@tremor/react`) only declares a peer dependency on React 18,
+  but Vite's current React template scaffolds React 19. Installed with
+  `--legacy-peer-deps` rather than downgrading React, since Tremor's
+  components work fine in practice under React 19. Worth revisiting once
+  Tremor (or a fork/replacement) formally supports React 19.
+- **TanStack Table** was pinned to the stable **v8** line. `@tanstack/react-table@latest`
+  currently resolves to a brand-new **v9**, which has a materially different,
+  sparsely-documented API (`useTable` instead of `useReactTable`, no
+  `getCoreRowModel` export, etc.). v8 is what nearly all current TanStack
+  Table documentation and examples refer to, so it's the safer choice for a
+  first draft meant to be revised quickly.
+- "TanStack Table for the larger result tables" (design doc Section 2) was
+  interpreted to include the dashboard's **Category Status table** and the
+  DMARC **per-source breakdown table**. The DMARC **forensic report view**
+  was built as a plain chronological list (no table), matching Section 5.2's
+  explicit wording ("get a simple chronological list ... not a chart").
+
+## Navigation / multi-domain
+
+- The design doc doesn't describe how a user moves between domains (domain
+  switching is adjacent to the multi-tenancy question left open in Section
+  7.2). A minimal dropdown **domain switcher** was added to the header purely
+  so the mock data's required spread of states (healthy / needs-attention /
+  critical domains) is reachable and demoable — not meant to imply a decision
+  on multi-tenancy.
+- `/` redirects to the first mock domain's dashboard. There's no landing/login
+  page, consistent with auth being out of scope for this pass.
+
+## Email Health Check (Section 3.8)
+
+- The design doc names the feature and says it covers "web server + DNS
+  server audit results," inspired by mxtoolbox.com/emailhealth, but doesn't
+  enumerate specific checks. The following were invented as representative,
+  plausible checks for a first draft:
+  - **Web Server**: HTTPS enforced, valid SSL certificate, modern-TLS-only,
+    HSTS header present, security headers present.
+  - **DNS Server**: nameserver consistency, SOA record valid, glue records
+    present, zone transfer (AXFR) restricted, DNSSEC enabled, nameserver
+    diversity.
+  - These are illustrative placeholders for whatever the real probing logic
+    ends up checking — the important thing validated here is the **grouping
+    and drill-down UI pattern**, not the specific check list.
+
+## DMARC visualization
+
+- **Unrecognized source detection** (Section 5.2) is modeled as a precomputed
+  boolean (`isUnrecognized`) on each mock source row, standing in for the
+  backend's real SPF/DKIM cross-reference logic. The frontend only visualizes
+  the flag.
+- **Forensic report redaction** is implemented as a client-side "reveal /
+  hide" toggle per entry, redacted by default. This is a **UI affordance**
+  only — the mock API already returns full (fake) message metadata to the
+  client. Section 5.2 flags real role-based access control (technician vs.
+  client-facing view) as a future decision; this draft doesn't implement any
+  actual access control, since that depends on the still-open
+  multi-tenancy/auth decision (Section 7.2).
+
+## Visual system
+
+- Tremor v3 has no built-in generic hover-tooltip component, so a small
+  custom `InfoTooltip` was built for the "hover to explain jargon" requirement.
+- The 90/70 score-band color rule (Section 4.1) is defined for the *overall*
+  domain score. The same green/amber/red vocabulary was reused for individual
+  category and Email-Health-Check-item statuses (pass/warn/fail) for visual
+  consistency across the app, even though the design doc only specifies bands
+  for the single overall score.
+- Tremor's chart/badge color props construct Tailwind class names dynamically
+  at runtime (e.g. `` `fill-${color}-500` ``), which Tailwind's static content
+  scanner can't detect from source. A safelist was added in
+  `tailwind.config.js` covering the color palette this app actually uses.
+
+## Mock data
+
+- All mock data (score histories, DMARC trends) is generated with a small
+  seeded PRNG for deterministic-but-varied 30-day series, rather than using
+  `Math.random()`, so the UI looks the same on every reload during review.

@@ -1,0 +1,40 @@
+import type { StatusLevel } from './common';
+
+/** Category ids fixed by the scoring model in design doc Section 4.2. */
+export type CategoryId =
+  | 'blacklist'
+  | 'dmarc'
+  | 'spf'
+  | 'dkim'
+  | 'smtp-diagnostics'
+  | 'email-health-check'
+  | 'mta-sts';
+
+export interface CategoryStatus {
+  id: CategoryId;
+  label: string;
+  /** Points this category contributes to the overall 0-100 score (Section 4.2). */
+  weight: number;
+  status: StatusLevel;
+  /** One-sentence, non-technical explanation of the result for a client-facing reader. */
+  summary: string;
+  /** Short jargon-buster copy shown in a hover tooltip next to the category label. */
+  whatIsThis: string;
+  /** Technical detail shown on expand/drill-down — raw record values, reasons, etc. */
+  technicalDetail: string[];
+}
+
+export interface ScoreHistoryPoint {
+  date: string; // ISO date, one point per day
+  score: number;
+}
+
+export interface Domain {
+  id: string;
+  name: string;
+  /** Overall 0-100 health score — one unified score per domain (Section 4.1). */
+  score: number;
+  lastCheckedAt: string; // ISO datetime
+  categories: CategoryStatus[];
+  scoreHistory: ScoreHistoryPoint[];
+}

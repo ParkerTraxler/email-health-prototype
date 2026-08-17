@@ -43,12 +43,17 @@ prompt's request, rather than silently guessing.
 
 - The design doc doesn't describe how a user moves between domains (domain
   switching is adjacent to the multi-tenancy question left open in Section
-  7.2). A minimal dropdown **domain switcher** was added to the header purely
+  7.2). A minimal dropdown **domain switcher** was added to the sidebar purely
   so the mock data's required spread of states (healthy / needs-attention /
   critical domains) is reachable and demoable — not meant to imply a decision
   on multi-tenancy.
-- `/` redirects to the first mock domain's dashboard. There's no landing/login
-  page, consistent with auth being out of scope for this pass.
+- `/` redirects to the first mock domain's dashboard. There's no real
+  login/landing page.
+- Navigation was moved to a **left sidebar** (from an earlier top-bar +
+  tab-strip layout) per design review feedback, and a **user menu** (avatar,
+  name, "Log out") was added at the bottom of the sidebar. This is a **UI
+  affordance only** — it toggles local component state, not a real session —
+  since auth/multi-tenancy remains an open backend decision (Section 7.2).
 
 ## Email Health Check (Section 3.8)
 

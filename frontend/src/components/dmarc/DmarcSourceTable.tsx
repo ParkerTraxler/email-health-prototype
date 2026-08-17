@@ -87,7 +87,9 @@ export function DmarcSourceTable({ sources }: DmarcSourceTableProps) {
           {table.getRowModel().rows.map((row) => (
             <TableRow key={row.id} className={clsx(row.original.isUnrecognized && 'bg-red-50')}>
               {row.getVisibleCells().map((cell) => (
-                <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
+                <TableCell key={cell.id} className="whitespace-normal align-top">
+                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                </TableCell>
               ))}
             </TableRow>
           ))}

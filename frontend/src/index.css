@@ -13,7 +13,8 @@ body {
   font-family:
     -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
     sans-serif;
-  background-color: #f8fafc;
+  /* Warm, faintly violet-tinted neutral instead of a cool clinical slate-gray. */
+  background-color: #f9f8fc;
 }
 
 

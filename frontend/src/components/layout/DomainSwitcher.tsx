@@ -23,7 +23,7 @@ export function DomainSwitcher() {
     <Select
       value={domainId}
       onValueChange={handleChange}
-      className="w-64"
+      className="w-full"
       enableClear={false}
     >
       {domains.map((domain) => (

@@ -67,11 +67,10 @@ export function CategoryStatusTable({ categories }: CategoryStatusTableProps) {
       <Table className="mt-4">
         <TableHead>
           <TableRow>
-            {table.getHeaderGroups()[0].headers.map((header) => (
-              <TableHeaderCell key={header.id}>
-                {flexRender(header.column.columnDef.header, header.getContext())}
-              </TableHeaderCell>
-            ))}
+            <TableHeaderCell className="w-48">Category</TableHeaderCell>
+            <TableHeaderCell className="w-28">Status</TableHeaderCell>
+            <TableHeaderCell>Summary</TableHeaderCell>
+            <TableHeaderCell className="w-28">Score Weight</TableHeaderCell>
             <TableHeaderCell className="w-10" />
           </TableRow>
         </TableHead>
@@ -85,18 +84,18 @@ export function CategoryStatusTable({ categories }: CategoryStatusTableProps) {
                   onClick={() => toggle(row.original.id)}
                 >
                   {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id}>
+                    <TableCell key={cell.id} className="whitespace-normal align-top">
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </TableCell>
                   ))}
-                  <TableCell className="text-gray-400">{isExpanded ? '\u2212' : '+'}</TableCell>
+                  <TableCell className="align-top text-gray-400">{isExpanded ? '\u2212' : '+'}</TableCell>
                 </TableRow>
                 {isExpanded && (
                   <TableRow key={`${row.id}-detail`}>
-                    <TableCell colSpan={5} className="bg-gray-50">
+                    <TableCell colSpan={5} className="whitespace-normal bg-gray-50">
                       <ul className="list-inside list-disc space-y-1 text-xs text-gray-500">
                         {row.original.technicalDetail.map((line, i) => (
-                          <li key={i} className="font-mono">
+                          <li key={i} className="whitespace-normal break-words font-mono">
                             {line}
                           </li>
                         ))}

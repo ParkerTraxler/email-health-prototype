@@ -17,4 +17,8 @@ body {
   background-color: #f9f8fc;
 }
 
+.dark body {
+  background-color: #0b0a10;
+}
+
 

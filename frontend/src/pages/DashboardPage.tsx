@@ -5,6 +5,7 @@ import { QueryState } from '../components/common/QueryState';
 import { ScoreOverviewCard } from '../components/dashboard/ScoreOverviewCard';
 import { ScoreTrendChart } from '../components/dashboard/ScoreTrendChart';
 import { CategoryStatusTable } from '../components/dashboard/CategoryStatusTable';
+import { DnsOverviewCard } from '../components/dashboard/DnsOverviewCard';
 
 export function DashboardPage() {
   const { domainId } = useParams();
@@ -15,9 +16,14 @@ export function DashboardPage() {
       {domain && (
         <div className="space-y-6">
           <Grid numItemsMd={2} className="gap-6">
-            <ScoreOverviewCard score={domain.score} lastCheckedAt={domain.lastCheckedAt} />
+            <ScoreOverviewCard
+              score={domain.score}
+              lastCheckedAt={domain.lastCheckedAt}
+              categories={domain.categories}
+            />
             <ScoreTrendChart history={domain.scoreHistory} />
           </Grid>
+          <DnsOverviewCard nameservers={domain.dns.nameservers} mxRecords={domain.dns.mxRecords} />
           <CategoryStatusTable categories={domain.categories} />
         </div>
       )}

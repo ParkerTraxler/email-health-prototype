@@ -13,8 +13,10 @@ const columns: ColumnDef<DmarcSourceRow>[] = [
     header: 'Source',
     cell: ({ row }) => (
       <div>
-        <div className="font-medium text-gray-800">{row.original.sourceName}</div>
-        <div className="text-xs text-gray-400">{row.original.sourceIp}</div>
+        <div className="font-medium text-gray-800 dark:text-dark-tremor-content-strong">
+          {row.original.sourceName}
+        </div>
+        <div className="text-xs text-gray-400 dark:text-dark-tremor-content-subtle">{row.original.sourceIp}</div>
       </div>
     ),
   },
@@ -70,22 +72,26 @@ export function DmarcSourceTable({ sources }: DmarcSourceTableProps) {
   return (
     <Card>
       <Title>Sending Sources</Title>
-      <p className="mt-1 text-sm text-gray-500">
+      <p className="mt-1 text-sm text-gray-500 dark:text-dark-tremor-content">
         Grouped by source — each row summarizes many raw report records for that sender.
       </p>
-      <Table className="mt-4">
+      <Table className="mt-4 table-fixed">
         <TableHead>
           <TableRow>
-            {table.getHeaderGroups()[0].headers.map((header) => (
-              <TableHeaderCell key={header.id}>
-                {flexRender(header.column.columnDef.header, header.getContext())}
-              </TableHeaderCell>
-            ))}
+            <TableHeaderCell className="w-[26%]">Source</TableHeaderCell>
+            <TableHeaderCell className="w-[12%]">Volume</TableHeaderCell>
+            <TableHeaderCell className="w-[12%]">Passed</TableHeaderCell>
+            <TableHeaderCell className="w-[12%]">Failed</TableHeaderCell>
+            <TableHeaderCell className="w-[22%]">SPF / DKIM</TableHeaderCell>
+            <TableHeaderCell className="w-[16%]">Recognized</TableHeaderCell>
           </TableRow>
         </TableHead>
         <TableBody>
           {table.getRowModel().rows.map((row) => (
-            <TableRow key={row.id} className={clsx(row.original.isUnrecognized && 'bg-red-50')}>
+            <TableRow
+              key={row.id}
+              className={clsx(row.original.isUnrecognized && 'bg-red-50 dark:bg-red-950/40')}
+            >
               {row.getVisibleCells().map((cell) => (
                 <TableCell key={cell.id} className="whitespace-normal align-top">
                   {flexRender(cell.column.columnDef.cell, cell.getContext())}

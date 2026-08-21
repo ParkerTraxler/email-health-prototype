@@ -19,7 +19,7 @@ const columns: ColumnDef<CategoryStatus>[] = [
     accessorKey: 'label',
     header: 'Category',
     cell: ({ row }) => (
-      <span className="inline-flex items-center font-medium text-gray-800">
+      <span className="inline-flex items-center font-medium text-gray-800 dark:text-dark-tremor-content-strong">
         {row.original.label}
         <InfoTooltip text={row.original.whatIsThis} />
       </span>
@@ -33,12 +33,16 @@ const columns: ColumnDef<CategoryStatus>[] = [
   {
     accessorKey: 'summary',
     header: 'Summary',
-    cell: ({ row }) => <span className="text-gray-600">{row.original.summary}</span>,
+    cell: ({ row }) => (
+      <span className="text-gray-600 dark:text-dark-tremor-content">{row.original.summary}</span>
+    ),
   },
   {
     accessorKey: 'weight',
     header: 'Score Weight',
-    cell: ({ row }) => <span className="text-gray-400">{row.original.weight} pts</span>,
+    cell: ({ row }) => (
+      <span className="text-gray-400 dark:text-dark-tremor-content-subtle">{row.original.weight} pts</span>
+    ),
   },
 ];
 
@@ -80,7 +84,7 @@ export function CategoryStatusTable({ categories }: CategoryStatusTableProps) {
             return (
               <Fragment key={row.id}>
                 <TableRow
-                  className="cursor-pointer hover:bg-gray-50"
+                  className="cursor-pointer hover:bg-gray-50 dark:hover:bg-dark-tremor-background-subtle"
                   onClick={() => toggle(row.original.id)}
                 >
                   {row.getVisibleCells().map((cell) => (
@@ -88,12 +92,17 @@ export function CategoryStatusTable({ categories }: CategoryStatusTableProps) {
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </TableCell>
                   ))}
-                  <TableCell className="align-top text-gray-400">{isExpanded ? '\u2212' : '+'}</TableCell>
+                  <TableCell className="align-top text-gray-400 dark:text-dark-tremor-content-subtle">
+                    {isExpanded ? '\u2212' : '+'}
+                  </TableCell>
                 </TableRow>
                 {isExpanded && (
                   <TableRow key={`${row.id}-detail`}>
-                    <TableCell colSpan={5} className="whitespace-normal bg-gray-50">
-                      <ul className="list-inside list-disc space-y-1 text-xs text-gray-500">
+                    <TableCell
+                      colSpan={5}
+                      className="whitespace-normal bg-gray-50 dark:bg-dark-tremor-background-subtle"
+                    >
+                      <ul className="list-inside list-disc space-y-1 text-xs text-gray-500 dark:text-dark-tremor-content-subtle">
                         {row.original.technicalDetail.map((line, i) => (
                           <li key={i} className="whitespace-normal break-words font-mono">
                             {line}

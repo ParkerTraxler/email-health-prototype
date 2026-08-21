@@ -29,6 +29,25 @@ export interface ScoreHistoryPoint {
   score: number;
 }
 
+/** Section 3.2 — basic MX/DNS lookup, surfaced as a quick-glance panel on the scorecard. */
+export interface NameserverRecord {
+  host: string;
+  status: StatusLevel;
+  detail: string;
+}
+
+export interface MxRecord {
+  priority: number;
+  host: string;
+  status: StatusLevel;
+  detail: string;
+}
+
+export interface DnsOverview {
+  nameservers: NameserverRecord[];
+  mxRecords: MxRecord[];
+}
+
 export interface Domain {
   id: string;
   name: string;
@@ -37,4 +56,5 @@ export interface Domain {
   lastCheckedAt: string; // ISO datetime
   categories: CategoryStatus[];
   scoreHistory: ScoreHistoryPoint[];
+  dns: DnsOverview;
 }

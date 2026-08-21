@@ -12,15 +12,19 @@ export function HealthCheckPage() {
       {data && (
         <div className="space-y-6">
           <div>
-            <h1 className="text-xl font-semibold text-gray-900">Email Health Check</h1>
-            <p className="text-sm text-gray-500">
+            <h1 className="text-xl font-semibold text-gray-900 dark:text-dark-tremor-content-strong">
+              Email Health Check
+            </h1>
+            <p className="text-sm text-gray-500 dark:text-dark-tremor-content">
               A broader audit of web server and DNS server configuration, inspired by MXToolbox's Email Health
               check. Expand any row for the raw technical result.
             </p>
           </div>
-          {data.groups.map((group) => (
-            <HealthCheckGroupCard key={group.id} group={group} />
-          ))}
+          <div className="grid gap-6 lg:grid-cols-2">
+            {data.groups.map((group) => (
+              <HealthCheckGroupCard key={group.id} group={group} />
+            ))}
+          </div>
         </div>
       )}
     </QueryState>

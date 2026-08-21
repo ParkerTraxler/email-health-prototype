@@ -65,8 +65,10 @@ export default {
           border: { DEFAULT: colors.gray[700] },
           ring: { DEFAULT: colors.gray[700] },
           content: {
-            subtle: colors.gray[600],
-            DEFAULT: colors.gray[500],
+            // Lighter than a naive gray-500/600 "subtle" mapping — those mid
+            // grays have poor contrast against a near-black background.
+            subtle: colors.gray[400],
+            DEFAULT: colors.gray[300],
             emphasis: colors.gray[200],
             strong: colors.gray[50],
             inverted: colors.gray[950],

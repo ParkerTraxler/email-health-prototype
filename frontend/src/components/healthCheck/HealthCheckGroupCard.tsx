@@ -17,7 +17,7 @@ export function HealthCheckGroupCard({ group }: HealthCheckGroupCardProps) {
           <Accordion key={item.id}>
             <AccordionHeader>
               <Flex justifyContent="between" alignItems="center" className="pr-2">
-                <span className="inline-flex items-center text-sm font-medium text-gray-800">
+                <span className="inline-flex items-center text-sm font-medium text-gray-800 dark:text-dark-tremor-content-strong">
                   {item.label}
                   <InfoTooltip text={item.whatIsThis} />
                 </span>
@@ -25,8 +25,8 @@ export function HealthCheckGroupCard({ group }: HealthCheckGroupCardProps) {
               </Flex>
             </AccordionHeader>
             <AccordionBody>
-              <Text className="mb-2 text-gray-600">{item.summary}</Text>
-              <ul className="list-inside list-disc space-y-1 text-xs text-gray-500">
+              <Text className="mb-2 text-gray-600 dark:text-dark-tremor-content">{item.summary}</Text>
+              <ul className="list-inside list-disc space-y-1 text-xs text-gray-500 dark:text-dark-tremor-content-subtle">
                 {item.technicalDetail.map((line, i) => (
                   <li key={i} className="font-mono">
                     {line}

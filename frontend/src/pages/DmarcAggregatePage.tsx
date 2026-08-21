@@ -14,8 +14,10 @@ export function DmarcAggregatePage() {
       {data && (
         <div className="space-y-6">
           <div>
-            <h1 className="text-xl font-semibold text-gray-900">DMARC Aggregate Reports</h1>
-            <p className="text-sm text-gray-500">
+            <h1 className="text-xl font-semibold text-gray-900 dark:text-dark-tremor-content-strong">
+              DMARC Aggregate Reports
+            </h1>
+            <p className="text-sm text-gray-500 dark:text-dark-tremor-content">
               Periodic rollups of mail sent using your domain, covering{' '}
               {new Date(data.summary.rangeStart).toLocaleDateString()} –{' '}
               {new Date(data.summary.rangeEnd).toLocaleDateString()}.

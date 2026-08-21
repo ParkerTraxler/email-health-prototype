@@ -12,8 +12,10 @@ export function DmarcForensicPage() {
       {data && (
         <div className="space-y-6">
           <div>
-            <h1 className="text-xl font-semibold text-gray-900">DMARC Forensic Reports</h1>
-            <p className="text-sm text-gray-500">
+            <h1 className="text-xl font-semibold text-gray-900 dark:text-dark-tremor-content-strong">
+              DMARC Forensic Reports
+            </h1>
+            <p className="text-sm text-gray-500 dark:text-dark-tremor-content">
               Individual per-message failure samples. These are much rarer and more sensitive than aggregate reports
               — message details are redacted by default.
             </p>

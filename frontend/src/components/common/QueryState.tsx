@@ -13,7 +13,7 @@ interface QueryStateProps {
 export function QueryState({ isLoading, isError, error, children, loadingLabel }: QueryStateProps) {
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center rounded-lg border border-dashed border-gray-200 bg-white py-16 text-sm text-gray-400">
+      <div className="flex items-center justify-center rounded-lg border border-dashed border-gray-200 bg-white py-16 text-sm text-gray-400 dark:border-dark-tremor-border dark:bg-dark-tremor-background dark:text-dark-tremor-content-subtle">
         {loadingLabel ?? 'Loading…'}
       </div>
     );

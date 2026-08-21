@@ -1,4 +1,4 @@
-import type { CategoryStatus, Domain } from '../types/domain';
+import type { CategoryStatus, Domain, DnsOverview } from '../types/domain';
 import { buildScoreHistory, isoDatetimeNDaysAgo } from './generators';
 
 /**
@@ -277,6 +277,55 @@ const northwindCategories: CategoryStatus[] = [
   },
 ];
 
+const contosoDns: DnsOverview = {
+  nameservers: [
+    { host: 'ns1.contoso.com', status: 'pass', detail: 'Responding, serial in sync with parent zone' },
+    { host: 'ns2.contoso.com', status: 'pass', detail: 'Responding, serial in sync with parent zone' },
+  ],
+  mxRecords: [
+    { priority: 10, host: 'aspmx.l.google.com', status: 'pass', detail: 'Resolves and accepts SMTP connections' },
+    { priority: 20, host: 'alt1.aspmx.l.google.com', status: 'pass', detail: 'Resolves and accepts SMTP connections' },
+  ],
+};
+
+const fabrikamDns: DnsOverview = {
+  nameservers: [
+    { host: 'ns1.fabrikam-industries.com', status: 'pass', detail: 'Responding, serial in sync with parent zone' },
+    {
+      host: 'ns2.fabrikam-industries.com',
+      status: 'warn',
+      detail: 'Responding, but serial is ~6 hours behind ns1 — replication lag',
+    },
+  ],
+  mxRecords: [
+    {
+      priority: 10,
+      host: 'fabrikam-industries-com.mail.protection.outlook.com',
+      status: 'pass',
+      detail: 'Resolves and accepts SMTP connections',
+    },
+  ],
+};
+
+const northwindDns: DnsOverview = {
+  nameservers: [
+    { host: 'ns1.northwind-traders.net', status: 'fail', detail: 'No response to queries (timeout)' },
+    {
+      host: 'ns2.northwind-traders.net',
+      status: 'warn',
+      detail: 'Responding, but serial does not match the parent NS delegation',
+    },
+  ],
+  mxRecords: [
+    {
+      priority: 10,
+      host: 'mail.northwind-traders.net',
+      status: 'fail',
+      detail: 'MX host does not resolve to an A/AAAA record',
+    },
+  ],
+};
+
 export const DOMAINS: Domain[] = [
   {
     id: 'contoso-com',
@@ -285,6 +334,7 @@ export const DOMAINS: Domain[] = [
     lastCheckedAt: isoDatetimeNDaysAgo(0),
     categories: contosoCategories,
     scoreHistory: buildScoreHistory(1, 91, 96),
+    dns: contosoDns,
   },
   {
     id: 'fabrikam-industries-com',
@@ -293,6 +343,7 @@ export const DOMAINS: Domain[] = [
     lastCheckedAt: isoDatetimeNDaysAgo(0),
     categories: fabrikamCategories,
     scoreHistory: buildScoreHistory(2, 86, 78),
+    dns: fabrikamDns,
   },
   {
     id: 'northwind-traders-net',
@@ -301,6 +352,7 @@ export const DOMAINS: Domain[] = [
     lastCheckedAt: isoDatetimeNDaysAgo(0),
     categories: northwindCategories,
     scoreHistory: buildScoreHistory(3, 67, 42),
+    dns: northwindDns,
   },
 ];
 

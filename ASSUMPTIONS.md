@@ -102,6 +102,36 @@ prompt's request, rather than silently guessing.
   actual access control, since that depends on the still-open
   multi-tenancy/auth decision (Section 7.2).
 
+## Adding a domain
+
+- **Entry point** — a new `/domains/new` page (`AddDomainPage`), reached via
+  an "Add Domain" button on the All Domains page. It sits alongside
+  `AllDomainsPage` under the root layout route (no `domainId` in scope yet),
+  not nested under `/domains/:domainId`.
+- **Form fields** — the design doc doesn't enumerate what an admin enters
+  when onboarding a domain, so this was kept to the minimum the backend
+  actually needs to start monitoring: the domain name (validated as a
+  hostname, checked client-side against existing domains for duplicates),
+  plus an optional list of DKIM selectors. The selector field isn't
+  invented — Section 3.4 explicitly calls out that selectors aren't
+  DNS-discoverable and that "a list of common selectors should be
+  maintained for auto-probing **in addition to user-supplied selectors**,"
+  so this is the one piece of real per-domain config the design doc asks
+  for. It's stored as an optional `dkimSelectors` field on `Domain`.
+- **Post-add state** — a newly added domain has no check results yet, so it's
+  seeded with every category at `status: 'unknown'`, an empty DNS overview,
+  and `score: 0`. Rather than let the existing 90/70 score-band thresholds
+  (Section 4.1) paint a just-added domain red as "Critical" — which would be
+  actively misleading — the dashboard hero and the All Domains card both
+  special-case this "pending first check" state (via `isPendingFirstCheck`
+  in `types/domain.ts`) to show a neutral "Pending first check" badge and
+  suppress the score/last-checked copy instead. This is presentation-only;
+  it doesn't add a fourth score band to the Section 4.1 model.
+- **No real backend** — "adding" a domain pushes into the same in-memory
+  mock array the rest of the app reads from (`data/domains.ts`), so it does
+  not survive a full page reload. There's no actual check-scheduling; a
+  real implementation would enqueue the first BullMQ check job here.
+
 ## Visual system
 
 - Tremor v3 has no built-in generic hover-tooltip component, so a small

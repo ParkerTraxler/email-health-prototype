@@ -54,6 +54,24 @@ prompt's request, rather than silently guessing.
   name, "Log out") was added at the bottom of the sidebar. This is a **UI
   affordance only** — it toggles local component state, not a real session —
   since auth/multi-tenancy remains an open backend decision (Section 7.2).
+- **All Domains overview** — added as the new `/` landing page (a domain-agnostic
+  grid of every monitored domain's score/band, linking into each dashboard),
+  per design-review feedback asking for a "global view for administrators."
+  It reuses the existing `fetchDomains` mock endpoint, so no new API surface
+  was needed — just a new page and a route restructure.
+- **Basic DNS info on the scorecard** — Section 3.2 ("MX/DNS Lookup") was in
+  scope as a *core function* but wasn't called out as its own dashboard panel
+  in the original build list. Added a `DnsOverviewCard` (nameservers + MX
+  records, each with a status) directly below the score hero row per
+  follow-up feedback, sourced from a new `dns` field on the mock `Domain`
+  type. This is a quick-glance summary, deliberately separate from the more
+  exhaustive per-check drill-down on the Email Health Check page.
+- **Dark mode** — implemented as a manual toggle (persisted to
+  `localStorage`, defaulting to the OS preference on first visit) rather than
+  following the OS preference live. This was a deliberate choice: Tremor's
+  components already ship `dark:` variants keyed off Tailwind's `class`
+  strategy, and a manual toggle avoids the app silently flipping appearance
+  out from under a user mid-session if their OS theme changes.
 
 ## Email Health Check (Section 3.8)
 

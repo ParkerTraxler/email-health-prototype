@@ -6,6 +6,7 @@ import { DashboardPage } from './pages/DashboardPage';
 import { HealthCheckPage } from './pages/HealthCheckPage';
 import { DmarcAggregatePage } from './pages/DmarcAggregatePage';
 import { DmarcForensicPage } from './pages/DmarcForensicPage';
+import { ReportsPage } from './pages/ReportsPage';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -29,6 +30,7 @@ function App() {
             <Route path="health-check" element={<HealthCheckPage />} />
             <Route path="dmarc/aggregate" element={<DmarcAggregatePage />} />
             <Route path="dmarc/forensic" element={<DmarcForensicPage />} />
+            <Route path="reports" element={<ReportsPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

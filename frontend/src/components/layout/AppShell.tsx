@@ -9,6 +9,7 @@ import {
   DmarcAggregateIcon,
   DmarcForensicIcon,
   HealthCheckIcon,
+  ReportsIcon,
 } from './NavIcons';
 
 const domainNavItems = [
@@ -16,6 +17,7 @@ const domainNavItems = [
   { to: 'health-check', label: 'Email Health Check', end: false, Icon: HealthCheckIcon },
   { to: 'dmarc/aggregate', label: 'DMARC Aggregate', end: false, Icon: DmarcAggregateIcon },
   { to: 'dmarc/forensic', label: 'DMARC Forensic', end: false, Icon: DmarcForensicIcon },
+  { to: 'reports', label: 'Reports', end: false, Icon: ReportsIcon },
 ];
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>

@@ -23,7 +23,7 @@ export function OnDemandPanel({ domainId }: OnDemandPanelProps) {
     <Card>
       <Title>One-Time Export</Title>
       <Text className="mt-1">
-        Generates the report shown in the preview, right now, using the content configuration above.
+        Generates the report right now, using the content configuration above.
       </Text>
       <div className="mt-4 flex flex-wrap gap-3">
         <Button onClick={() => exportMutation.mutate()} loading={exportMutation.isPending}>

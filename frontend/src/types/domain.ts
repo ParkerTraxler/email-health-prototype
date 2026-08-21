@@ -57,4 +57,15 @@ export interface Domain {
   categories: CategoryStatus[];
   scoreHistory: ScoreHistoryPoint[];
   dns: DnsOverview;
+  /**
+   * User-supplied DKIM selectors to probe in addition to the common ones
+   * auto-tried by the backend, since selectors aren't DNS-discoverable
+   * (design doc Section 3.4). Optional — most domains rely on auto-probing alone.
+   */
+  dkimSelectors?: string[];
+}
+
+/** True for a just-added domain where the first check hasn't run yet (every category is still 'unknown'). */
+export function isPendingFirstCheck(domain: Pick<Domain, 'categories'>): boolean {
+  return domain.categories.every((c) => c.status === 'unknown');
 }

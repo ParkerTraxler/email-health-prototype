@@ -33,12 +33,6 @@ export interface ReportConfig {
   period: ReportingPeriod;
 }
 
-export interface RecommendedAction {
-  categoryId: CategoryId;
-  categoryLabel: string;
-  actions: string[];
-}
-
 // --- Scheduled delivery -----------------------------------------------------
 
 export type ScheduleFrequency = 'daily' | 'weekly' | 'monthly' | 'quarterly';

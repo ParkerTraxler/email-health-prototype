@@ -1,11 +1,5 @@
 import type { CategoryId } from '../types/domain';
-import type {
-  DeliveryHistoryEntry,
-  RecommendedAction,
-  ReportConfig,
-  ReportSchedule,
-  ReportSectionId,
-} from '../types/report';
+import type { DeliveryHistoryEntry, ReportConfig, ReportSchedule, ReportSectionId } from '../types/report';
 import { isoDatetimeNDaysAgo } from './generators';
 
 const ALL_SECTIONS: ReportSectionId[] = [
@@ -55,66 +49,6 @@ export function getReportConfig(domainId: string): ReportConfig | undefined {
 export function setReportConfig(config: ReportConfig): ReportConfig {
   REPORT_CONFIGS[config.domainId] = config;
   return config;
-}
-
-// --- Recommended actions (feeds the "Recommended Actions" report section) --
-
-const RECOMMENDED_ACTIONS: Record<string, RecommendedAction[]> = {
-  // Healthy domain: intentionally empty — exercises the "nothing outstanding" state.
-  'contoso-com': [],
-  'fabrikam-industries-com': [
-    {
-      categoryId: 'spf',
-      categoryLabel: 'SPF',
-      actions: ['Consolidate SPF includes or flatten the record before hitting the 10-lookup limit.'],
-    },
-    {
-      categoryId: 'dmarc',
-      categoryLabel: 'DMARC',
-      actions: ['Move DMARC policy from p=none to p=quarantine once source review is complete.'],
-    },
-    {
-      categoryId: 'mta-sts',
-      categoryLabel: 'MTA-STS',
-      actions: ['Publish an MTA-STS policy to enforce encrypted delivery.'],
-    },
-    {
-      categoryId: 'email-health-check',
-      categoryLabel: 'Email Health Check',
-      actions: ['Enable DNSSEC.', 'Add the missing security response headers on the web server.'],
-    },
-  ],
-  'northwind-traders-net': [
-    {
-      categoryId: 'blacklist',
-      categoryLabel: 'Blacklist',
-      actions: ['Request delisting from Spamhaus ZEN and SpamCop after resolving the abuse source.'],
-    },
-    {
-      categoryId: 'dmarc',
-      categoryLabel: 'DMARC',
-      actions: ['Publish a DMARC record starting in monitor mode (p=none) to begin gaining visibility.'],
-    },
-    {
-      categoryId: 'spf',
-      categoryLabel: 'SPF',
-      actions: ['Publish an SPF record authorizing your legitimate sending infrastructure.'],
-    },
-    {
-      categoryId: 'smtp-diagnostics',
-      categoryLabel: 'SMTP Diagnostics',
-      actions: ['Disable open mail relay.', 'Configure a matching PTR record for the sending IP.'],
-    },
-    {
-      categoryId: 'mta-sts',
-      categoryLabel: 'MTA-STS',
-      actions: ['Publish an MTA-STS policy to enforce encrypted delivery.'],
-    },
-  ],
-};
-
-export function getRecommendedActions(domainId: string): RecommendedAction[] {
-  return RECOMMENDED_ACTIONS[domainId] ?? [];
 }
 
 // --- Schedules ---------------------------------------------------------------

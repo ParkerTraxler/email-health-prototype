@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell';
 import { AllDomainsPage } from './pages/AllDomainsPage';
+import { AddDomainPage } from './pages/AddDomainPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { HealthCheckPage } from './pages/HealthCheckPage';
 import { DmarcAggregatePage } from './pages/DmarcAggregatePage';
@@ -24,6 +25,7 @@ function App() {
         <Routes>
           <Route path="/" element={<AppShell />}>
             <Route index element={<AllDomainsPage />} />
+            <Route path="domains/new" element={<AddDomainPage />} />
           </Route>
           <Route path="/domains/:domainId" element={<AppShell />}>
             <Route index element={<DashboardPage />} />

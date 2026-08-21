@@ -1,7 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   fetchDeliveryHistory,
-  fetchRecommendedActions,
   fetchReportConfig,
   fetchReportSchedule,
   saveReportConfig,
@@ -25,14 +24,6 @@ export function useSaveReportConfig(domainId: string | undefined) {
     onSuccess: (saved) => {
       if (domainId) queryClient.setQueryData(queryKeys.reportConfig(domainId), saved);
     },
-  });
-}
-
-export function useRecommendedActions(domainId: string | undefined) {
-  return useQuery({
-    queryKey: queryKeys.recommendedActions(domainId ?? ''),
-    queryFn: () => fetchRecommendedActions(domainId as string),
-    enabled: Boolean(domainId),
   });
 }
 

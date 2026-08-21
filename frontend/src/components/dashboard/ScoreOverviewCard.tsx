@@ -1,9 +1,10 @@
-import { Card, Flex, Metric, ProgressCircle, Text } from '@tremor/react';
+import { Badge, Card, Flex, Metric, ProgressCircle, Text } from '@tremor/react';
 import type { ScoreBand } from '../../types/common';
 import { scoreBandMeta, scoreToBand } from '../../types/common';
 import { ScoreBandBadge } from '../common/ScoreBandBadge';
 import { CategoryStatusChips } from './CategoryStatusChips';
 import type { CategoryStatus } from '../../types/domain';
+import { isPendingFirstCheck } from '../../types/domain';
 
 interface ScoreOverviewCardProps {
   score: number;
@@ -25,26 +26,29 @@ const bandGradient: Record<ScoreBand, string> = {
 export function ScoreOverviewCard({ score, lastCheckedAt, categories }: ScoreOverviewCardProps) {
   const band = scoreToBand(score);
   const color = scoreBandMeta[band].color;
+  const pending = isPendingFirstCheck({ categories });
 
   return (
     <Card
       decoration="left"
-      decorationColor={color}
-      className={`bg-gradient-to-br ${bandGradient[band]}`}
+      decorationColor={pending ? 'gray' : color}
+      className={pending ? undefined : `bg-gradient-to-br ${bandGradient[band]}`}
     >
       <Flex justifyContent="between" alignItems="start">
         <div>
           <Text>Overall Domain Health Score</Text>
-          <Metric>{score} / 100</Metric>
+          <Metric>{pending ? '— / 100' : `${score} / 100`}</Metric>
           <div className="mt-2">
-            <ScoreBandBadge band={band} />
+            {pending ? <Badge color="gray">Pending first check</Badge> : <ScoreBandBadge band={band} />}
           </div>
           <Text className="mt-3 text-xs text-gray-400 dark:text-dark-tremor-content-subtle">
-            Last checked {new Date(lastCheckedAt).toLocaleString()}
+            {pending ? 'Not yet checked — first scan is queued' : `Last checked ${new Date(lastCheckedAt).toLocaleString()}`}
           </Text>
         </div>
-        <ProgressCircle value={score} size="lg" color={color}>
-          <span className="text-sm font-semibold text-gray-700 dark:text-dark-tremor-content-strong">{score}</span>
+        <ProgressCircle value={score} size="lg" color={pending ? 'gray' : color}>
+          <span className="text-sm font-semibold text-gray-700 dark:text-dark-tremor-content-strong">
+            {pending ? '—' : score}
+          </span>
         </ProgressCircle>
       </Flex>
       <div className="mt-5">

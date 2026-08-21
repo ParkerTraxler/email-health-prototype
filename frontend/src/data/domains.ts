@@ -1,5 +1,5 @@
 import type { CategoryStatus, Domain, DnsOverview } from '../types/domain';
-import { buildScoreHistory, isoDatetimeNDaysAgo } from './generators';
+import { buildScoreHistory, isoDateNDaysAgo, isoDatetimeNDaysAgo } from './generators';
 
 /**
  * NOTE / assumption: the frontend treats `score` as an opaque number handed down
@@ -358,4 +358,99 @@ export const DOMAINS: Domain[] = [
 
 export function getDomainById(id: string): Domain | undefined {
   return DOMAINS.find((d) => d.id === id);
+}
+
+export function domainNameExists(name: string): boolean {
+  return DOMAINS.some((d) => d.name.toLowerCase() === name.toLowerCase());
+}
+
+function domainNameToId(name: string): string {
+  return name
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+const CATEGORY_META: { id: CategoryStatus['id']; label: string; weight: number; whatIsThis: string }[] = [
+  {
+    id: 'blacklist',
+    label: 'Blacklist',
+    weight: 20,
+    whatIsThis: 'Blacklists (DNSBLs) are shared lists that mail servers consult to reject known spam sources.',
+  },
+  {
+    id: 'dmarc',
+    label: 'DMARC',
+    weight: 20,
+    whatIsThis:
+      'DMARC tells receiving mail servers what to do with messages that fail SPF/DKIM, and asks them to send back reports.',
+  },
+  {
+    id: 'spf',
+    label: 'SPF',
+    weight: 10,
+    whatIsThis: 'SPF lists which mail servers are allowed to send email for your domain.',
+  },
+  {
+    id: 'dkim',
+    label: 'DKIM',
+    weight: 10,
+    whatIsThis:
+      "DKIM adds a digital signature to outgoing mail so receivers can confirm it wasn't altered in transit.",
+  },
+  {
+    id: 'smtp-diagnostics',
+    label: 'SMTP Diagnostics',
+    weight: 10,
+    whatIsThis:
+      'Checks whether your mail server can be abused to relay spam, and whether its IP resolves back to a matching hostname.',
+  },
+  {
+    id: 'email-health-check',
+    label: 'Email Health Check',
+    weight: 25,
+    whatIsThis:
+      'A broader audit of your web server and DNS server setup that affects deliverability and domain reputation.',
+  },
+  {
+    id: 'mta-sts',
+    label: 'MTA-STS',
+    weight: 5,
+    whatIsThis:
+      'MTA-STS lets your domain require encrypted delivery, protecting mail in transit from downgrade attacks.',
+  },
+];
+
+/** A just-added domain has no results yet — every category sits in 'unknown' until the first check runs. */
+function pendingCategories(): CategoryStatus[] {
+  return CATEGORY_META.map(({ id, label, weight, whatIsThis }) => ({
+    id,
+    label,
+    weight,
+    status: 'unknown',
+    summary: 'Not yet checked — the first scan is queued.',
+    whatIsThis,
+    technicalDetail: ['Awaiting first check.'],
+  }));
+}
+
+export interface CreateDomainInput {
+  name: string;
+  dkimSelectors: string[];
+}
+
+export function addDomain(input: CreateDomainInput): Domain {
+  const domain: Domain = {
+    id: domainNameToId(input.name),
+    name: input.name,
+    score: 0,
+    lastCheckedAt: isoDatetimeNDaysAgo(0),
+    categories: pendingCategories(),
+    scoreHistory: [{ date: isoDateNDaysAgo(0), score: 0 }],
+    dns: { nameservers: [], mxRecords: [] },
+    dkimSelectors: input.dkimSelectors,
+  };
+  DOMAINS.push(domain);
+  return domain;
 }

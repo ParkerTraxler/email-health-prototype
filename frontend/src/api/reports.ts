@@ -1,12 +1,6 @@
-import type {
-  DeliveryHistoryEntry,
-  RecommendedAction,
-  ReportConfig,
-  ReportSchedule,
-} from '../types/report';
+import type { DeliveryHistoryEntry, ReportConfig, ReportSchedule } from '../types/report';
 import {
   getDeliveryHistory,
-  getRecommendedActions,
   getReportConfig,
   getReportSchedule,
   setReportConfig,
@@ -24,11 +18,6 @@ export async function fetchReportConfig(domainId: string): Promise<ReportConfig>
 /** PUT /api/domains/:id/report/config */
 export async function saveReportConfig(config: ReportConfig): Promise<ReportConfig> {
   return simulateNetwork(setReportConfig(config));
-}
-
-/** GET /api/domains/:id/report/recommended-actions */
-export async function fetchRecommendedActions(domainId: string): Promise<RecommendedAction[]> {
-  return simulateNetwork(getRecommendedActions(domainId));
 }
 
 /** GET /api/domains/:id/report/schedule */

@@ -1,5 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
-import { fetchDomain, fetchDomains } from '../api/domains';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { createDomain, fetchDomain, fetchDomains } from '../api/domains';
 import { fetchEmailHealthCheck } from '../api/healthCheck';
 import { fetchDmarcAggregate, fetchDmarcForensic } from '../api/dmarc';
 import { queryKeys } from '../lib/queryKeys';
@@ -13,6 +13,17 @@ export function useDomain(domainId: string | undefined) {
     queryKey: queryKeys.domain(domainId ?? ''),
     queryFn: () => fetchDomain(domainId as string),
     enabled: Boolean(domainId),
+  });
+}
+
+export function useAddDomain() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: createDomain,
+    onSuccess: (domain) => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.domains });
+      queryClient.setQueryData(queryKeys.domain(domain.id), domain);
+    },
   });
 }
 
